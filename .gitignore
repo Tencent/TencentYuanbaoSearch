@@ -1,0 +1,15 @@
+.DS_Store
+**/.DS_Store
+
+# Local credentials - never commit API keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

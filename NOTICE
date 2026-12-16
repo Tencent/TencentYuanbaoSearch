@@ -1,0 +1,64 @@
+Tencent Yuanbao Search Skill
+Copyright 2026 Tencent. All rights reserved.
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file at the root of this repository.
+
+Third-party attribution, full license texts and compatibility notes are
+provided in THIRD_PARTY_LICENSES.md. Redistributions of this repository
+or substantial portions of it must retain this NOTICE file, the LICENSE
+file, and THIRD_PARTY_LICENSES.md, and must mark modified files clearly.
+
+--------------------------------------------------------------------
+Third-party materials (summary)
+--------------------------------------------------------------------
+
+1. openai/simple-evals -- MIT License, Copyright (c) 2024 OpenAI
+   https://github.com/openai/simple-evals
+   The BrowseComp GRADER_TEMPLATE grading prompt reproduced in README.md
+   is derived from this project. The complete MIT notice is retained in
+   THIRD_PARTY_LICENSES.md. MIT is compatible with Apache-2.0.
+
+2. Krystalan/EvoBrowseComp -- CC BY-NC-SA 4.0, research use only
+   https://huggingface.co/datasets/Krystalan/EvoBrowseComp
+   Referenced for evaluation reproduction by link and checksum only.
+   No questions, answers, decryption scripts or derived dataset content
+   are distributed with this repository. Users must obtain the dataset
+   themselves and comply with the upstream terms. Decrypted plaintext
+   must not be uploaded to any public location.
+
+3. Agent Skills open standard (SKILL.md format), https://agentskills.io
+   Format specification reference only; no third-party code included.
+
+--------------------------------------------------------------------
+Trademarks
+--------------------------------------------------------------------
+
+"Tencent", "Yuanbao", "Tencent Cloud" and related marks are trademarks
+of Tencent. Third-party product, service and model names appearing in
+this repository (including DeepSeek Harness, Claude Code, Cursor, OpenAI
+Codex, CodeBuddy, OpenClaw, Gemini CLI, GitHub Copilot, OpenCode, Cline,
+Roo Code, Windsurf, Claude Desktop, Cherry Studio and mcp-remote) belong
+to their respective owners and are used
+for identification and compatibility description only. No endorsement,
+affiliation, sponsorship or official partnership is implied.
+
+Derivative works and independent redistributions must not use Tencent's
+trademarks to imply official certification or endorsement, and must
+comply with Section 6 of the Apache License 2.0.
+
+--------------------------------------------------------------------
+Scope of the open source grant
+--------------------------------------------------------------------
+
+This repository contains only a client-side Agent Skill (Markdown
+documentation and a Python script). The backend "Tencent Cloud Yuanbao
+Search (WSA)" is a commercial API service and is NOT part of the open
+source grant. No rights to the service, API quota, authentication bypass
+or service-level commitments are granted. Users must obtain their own
+API key and comply with the applicable Tencent Cloud terms of service.
+
+The evaluation results in README.md are internal measurements under a
+specific model, configuration and run date, provided solely for
+reproducibility. They do not constitute an assessment, endorsement or
+comparative advertising claim regarding any third-party product.
