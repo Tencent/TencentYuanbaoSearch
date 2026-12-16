@@ -104,21 +104,27 @@ python3 scripts/websearch.py --query="测试"
 
 搜索通过 `tencent-yuanbao-search/scripts/websearch.py` 执行，命令行参数会映射为底层接口（`POST /SearchPro`）的请求字段；返回结果由脚本统一渲染为 Markdown 文本输出。
 
+### 接口信息
+
+| 项 | 值 |
+|---|---|
+| 请求地址 | `POST https://api.wsa.cloud.tencent.com/SearchPro` |
+| 鉴权 | 请求头 `Authorization: Bearer <API Key>`，API Key 从环境变量 `TENCENTCLOUD_WSA_APIKEY` 读取 |
+| 官方文档 | [元宝搜索 API 文档](https://cloud.tencent.com/document/api/1806/121811) |
+
 ### 输入字段
 
 | 命令行参数 | 接口字段 | 类型 | 必填 | 取值 / 格式 | 默认 | 说明 |
 |---|---|---|---|---|---|---|
-| `--query` | `Query` | string | 是 | 任意搜索词 | — | 搜索关键词；UTF-8 字节数建议不超过 1500（约 500 个中英文字符） |
-| `--site` | `Site` | string | 否 | 严格域名，如 `sogou.com` | 空（不限站点） | 限定在指定站点内搜索 |
-| `--mode` | `Mode` | int | 否 | `0` / `1` / `2` | `0` | 结果类型：0 公开网页信源；1 优质权威垂直信源（天气、金价、股价等实时权威信息）；2 混合结果（仅旗舰版） |
-| `--cnt` | `Cnt` | int | 否 | `10` / `20` / `30` / `40` / `50` | 不传则由服务端默认返回 | 返回结果条数 |
-| `--industry` | `Industry` | string | 否 | `gov` / `news` / `acad` / `finance` | 空 | 垂直领域：党政机关 / 新闻 / 学术 / 金融（仅旗舰版） |
-| `--freshness` | `Freshness` | string | 否 | `d[N]`（1-30 天）/ `m[N]`（1-12 月）/ `y[N]`（1-5 年） | 空（不限时间） | 搜索时效范围，如 `d7` 表示最近 7 天 |
-| `--switch` | `Switch` | string | 否 | `open_summary` | 空（不发送） | 摘要形态，`open_summary` 时 passage 升级为模型友好摘要 |
-| `--need-content` | `NeedContent` | bool | 否 | 不传 / `true` | 不传（截断 content） | 是否返回 content 全文 |
-| `--deeplinks` | `Deeplinks` | bool | 否 | 不传 / `true` | 不传（不返回） | 返回附件子链信息（仅旗舰版） |
-
-> 鉴权：请求通过 `Authorization: Bearer <API Key>` 携带，API Key 从环境变量 `TENCENTCLOUD_WSA_APIKEY` 读取。
+| `--query` | `Query` | String | 是 | 任意搜索词，如 `今天北京的天气` | — | 搜索关键词；UTF-8 字节数建议不超过 1500（约 500 个中英文字符） |
+| `--site` | `Site` | String | 否 | 指定域名如 `zhihu.com`；排除写法 `exclude:qq.com\|sohu.com` | 空（不限站点） | 指定网址搜索（每次仅支持 1 个域名）或过滤（每次最多排除 5 个域名）；与 `Mode` 同时使用时，仅对公开网页信源结果生效，对优质权威垂直信源结果不生效 |
+| `--mode` | `Mode` | Integer | 否 | `0` / `1` / `2` | 不传时默认 `0` | 返回结果类型：`0` 公开网页信源结果（旗舰版在此模式下还会额外返回部分优质权威垂直信源结果）；`1` 优质权威垂直信源结果（天气、金价、股价等实时权威信息）；`2` 混合结果。仅旗舰版支持 |
+| `--cnt` | `Cnt` | Integer | 否 | `10` / `20` / `30` / `40` / `50` | 不传则由服务端默认返回 | 返回结果条数 |
+| `--industry` | `Industry` | String | 否 | `gov` / `news` / `acad` / `finance` | 空 | 垂直领域搜索：政府 / 新闻 / 学术 / 财经。通用版不支持 |
+| `--freshness` | `Freshness` | String | 否 | `d[N]` / `m[N]` / `y[N]` / `yyyy-mm-dd` / `yyyy-mm-dd,yyyy-mm-dd` | 空（不限时间） | 搜索时效范围，五种格式不能混用：`d[N]` 最近 N 天（1-30）、`m[N]` 最近 N 月（1-12）、`y[N]` 最近 N 年（1-5），N 为空时默认 1；日期不得早于 `1970-01-01`、不得晚于请求当天，区间包含起止两天。如 `d7` 表示最近 7 天、`2026-08-20,2026-08-30` 表示该日期区间 |
+| `--switch` | `Switch` | String | 否 | `open_summary` | 空（不发送） | 摘要形态，传入 `open_summary` 时 `passage` 升级为模型友好摘要（经模型提炼、与 query 更相关的内容片段） |
+| `--need-content` | `NeedContent` | Boolean | 否 | 命令行传参即 `true`（接口另支持 `false`） | 不传（返回截断的 content） | `true` 返回 content 全文；`false` 不返回 content；不传时默认返回截断的 content |
+| `--deeplinks` | `Deeplinks` | Boolean | 否 | 命令行传参即 `true`（接口另支持 `false`） | 默认不返回 | 是否返回附件子链信息（子链标题与 URL，单个 doc 最多 10 条）。仅旗舰版支持 |
 
 ### 输出字段
 
@@ -132,26 +138,53 @@ python3 scripts/websearch.py --query="测试"
 | 内容发布时间 | `date` | 格式如 `2025/07/02 00:00:00`，部分结果可能为空 | 是（可能为空） |
 | 网站 | `site` | 结果来源站点名称，部分不知名站点可能为空 | 是（可能为空） |
 | 相关性得分 | `score` | 取值 0~1，越靠近 1 表示越相关 | 仅当得分非 0 时输出 |
-| 附件子链 | `deeplinks[]` | 渲染为 `[子链标题](子链URL)`，多张以制表符分隔，使用 `--deeplinks` 时返回 | 仅当结果含子链时输出 |
+| 附件子链 | `deeplinks[]` | 渲染为 `[子链标题](子链URL)`，多条以制表符分隔，使用 `--deeplinks` 时返回 | 仅当结果含子链时输出 |
 | 相关图片 | `pics[]` | 渲染为 `[图片描述](图片URL)`，多张以制表符分隔 | 仅当结果含图片时输出 |
+
+#### 接口响应结构
+
+| 接口字段 | 类型 | 说明 |
+|---|---|---|
+| `Query` | String | 原始查询词 |
+| `Pages` | Array of String | 搜索结果列表。**每个元素是一个 JSON 字符串**，需再做一次 JSON 解析后取结果字段（见下表） |
+| `Version` | String | 账号所属服务版本：`general`（通用版）/ `flagship`（旗舰版） |
+| `Msg` | String | 提示信息，如 `hit black query` |
+| `RequestId` | String | 唯一请求 ID，定位问题时需要提供 |
 
 #### 接口字段释义
 
-本 Skill 用到的接口字段含义：
+`Pages` 中各结果（解析后的 JSON）字段含义：
 
 | 接口字段 | 含义 |
 |---|---|
 | `title` | 结果标题。 |
-| `url` | 内容发布源 URL。 |
-| `passage` | 通过term抽取chunk摘要，摘要长度约700字符。。 |
-| `content` | 完整正文。通过 `--need-content` 控制是否返回全文（默认返回截断 content）。 |
-| `date` | 内容发布时间。 |
-| `site` | 网站名称，部分不知名站点结果可能为空。 |
-| `score` | 相关性得分，取值 0~1，越靠近 1 表示越相关。 |
-| `pics[]` | 图片列表，每项含 `caption`（图片描述）与 `origin_url`（源图 URL）。 |
-| `deeplinks[]` | 附件子链信息，每项含 `title`（子链标题）与 `url`（子链地址），单个 doc 最多 10 条，通过 `--deeplinks` 控制（仅旗舰版）。 |
+| `url` | 内容来源 URL。 |
+| `passage` | 标准摘要，由 term 抽取 chunk 生成，摘要长度约 700 字符；传入 `Switch=open_summary` 时升级为模型友好摘要。 |
+| `content` | 动态摘要（完整正文）。`NeedContent` 为 `true` 返回全文，`false` 不返回，不传时默认返回截断的 content。 |
+| `date` | 内容发布时间，格式如 `2025/02/26 09:37:00`，部分结果可能为空。 |
+| `site` | 网站名称，部分不知名站点可能为空。 |
+| `score` | 相关性得分，范围 0～1，越接近 1 越相关。 |
+| `authority_level` | 权威度得分，范围 0～5，越大越权威（仅旗舰版）；当前脚本未渲染该字段。 |
+| `favicon` | 网站图标链接，可能为空；当前脚本未渲染该字段。 |
+| `pics[]` | 图片列表，每个 doc 0～10 张，每项含 `caption`（图片描述）与 `origin_url`（源图 URL）。 |
+| `deeplinks[]` | 附件子链信息，每个 doc 最多 10 条，每项含 `title`（子链标题）与 `url`（子链地址），由 `--deeplinks` 控制（仅旗舰版）。 |
 
-> 说明：脚本将「摘要」统一存入字段 `snippet`，普通网页结果取 `passage`，垂直信源结果取 `content`/`passage`；「正文」全文（`content`）仅在传入 `--need-content` 时单独输出。接口完整字段及各服务版本差异请以[腾讯云元宝搜索官方接口文档](https://cloud.tencent.com/document/product/1806/121794)为准。
+> 说明：脚本将「摘要」统一存入字段 `snippet`，普通网页结果取 `passage`，垂直信源结果取 `content`/`passage`；「正文」全文（`content`）仅在传入 `--need-content` 时单独输出。接口完整字段及各服务版本差异请以[腾讯云元宝搜索 API 文档](https://cloud.tencent.com/document/api/1806/121811)及[产品文档](https://cloud.tencent.com/document/product/1806/121794)为准。
+
+#### 错误码
+
+接口失败时返回 `Response.Error`（含 `Code` 与 `Message`）。常见业务错误码如下：
+
+| 错误码 | 描述 |
+|---|---|
+| `InternalError` | 内部错误 |
+| `InvalidParameter` | 参数错误 |
+| `RequestLimitExceeded` | 请求次数超过频率限制 |
+| `ResourceNotFound` | 用户资源未开通 |
+| `ResourceUnavailable` | 用户资源不可用 |
+| `UnauthorizedOperation` | 未授权操作 |
+
+公共错误码见[腾讯云 API 文档](https://cloud.tencent.com/document/api/1806/121820)。
 
 **搜索失败时**的输出：
 
