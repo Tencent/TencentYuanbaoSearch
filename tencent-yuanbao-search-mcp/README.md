@@ -93,16 +93,18 @@ claude mcp add --transport http tencent-yuanbao-search https://api.wsa.cloud.ten
 
 ```bash
 # 1. 查看工具清单（不消耗额度）
-curl -s -X POST https://api.wsa.cloud.tencent.com/Mcp \
+curl -s --compressed -X POST https://api.wsa.cloud.tencent.com/Mcp \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 
 # 2. 发起一次搜索（需 API Key，计入调用量）
-curl -s -X POST https://api.wsa.cloud.tencent.com/Mcp \
+curl -s --compressed -X POST https://api.wsa.cloud.tencent.com/Mcp \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $TENCENTCLOUD_WSA_APIKEY" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"SearchPro","arguments":{"Query":"北京故宫"}}}'
 ```
+
+> `--compressed` 让 curl 自动声明 `Accept-Encoding: gzip` 并解压 gzip 响应（服务端在请求带 `Accept-Encoding: gzip` 时压缩响应，可显著减小传输体积）。常规 MCP 客户端与 HTTP 库会自动协商并解压 gzip，无需额外配置。
 
 返回中 `result.isError` 为 `false` 即表示调用成功。
 
