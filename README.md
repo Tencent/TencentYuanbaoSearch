@@ -507,6 +507,8 @@ confidence: The extracted confidence score between 0% and 100% from [response]. 
 ## Artificial Analysis Search Index榜单效果
 
 本节介绍 **元宝搜索** 在 Artificial Analysis Search Index 榜单上的指标，元宝搜索·旗舰版位列全球第一梯队，超出海外知名搜索厂商，元宝搜索·通用版位列国内搜索厂商第一。[Artificial Analysis Search Index官方链接](https://artificialanalysis.ai/agents/search-api)
+<img width="1142" height="477" alt="截屏2026-12-17 21 36 27" src="https://github.com/user-attachments/assets/d008a4a6-d367-4e52-8cf4-f5b6de4849ca" />
+
 
 ---
 
