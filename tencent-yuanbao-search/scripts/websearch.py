@@ -13,8 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import gzip
 import json
 import os
+import zlib
 from dataclasses import dataclass
 from http.client import HTTPSConnection, HTTPException
 import argparse
@@ -61,6 +63,7 @@ def generate_header_and_payload(params: Option, secret_key: str):
     headers = {
         "Authorization": "Bearer " + secret_key,
         "Content-Type": "application/json; charset=utf-8",
+        "Accept-Encoding": "gzip",
         "Host": HOST
     }
 
@@ -82,7 +85,7 @@ def generate_header_and_payload(params: Option, secret_key: str):
         body["NeedContent"] = params.need_content
     if params.deeplinks is not None:
         body["Deeplinks"] = params.deeplinks
-    payload = json.dumps(body)
+    payload = json.dumps(body).encode("utf-8")
 
     return headers, payload
 
@@ -94,9 +97,11 @@ def search(params: Option, secret_key: str):
     query = params.query
     try:
         req = HTTPSConnection(HOST)
-        req.request("POST", "/SearchPro", headers=headers, body=payload.encode("utf-8"))
+        req.request("POST", "/SearchPro", headers=headers, body=payload)
         resp = req.getresponse()
         rsp = resp.read()
+        if "gzip" in (resp.getheader("Content-Encoding") or "").lower():
+            rsp = gzip.decompress(rsp)
         ret = json.loads(rsp)
         docs, error_msg = parse(ret)
         if error_msg:
@@ -121,7 +126,7 @@ def search(params: Option, secret_key: str):
                 pics_info = "\t".join([f"[{p.get('caption', '图片')}]({p.get('origin_url', '')})" for p in doc.pics])
                 line += f"\n    - 相关图片: {pics_info}"
             print(line)
-    except (OSError, HTTPException, ValueError, TypeError) as err:
+    except (OSError, HTTPException, ValueError, TypeError, EOFError, zlib.error) as err:
         print(f"request error: {err}")
 
 
